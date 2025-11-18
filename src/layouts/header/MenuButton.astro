@@ -1,0 +1,30 @@
+---
+import { twMerge } from 'tailwind-merge'
+
+type Props = {
+	class?: string
+}
+
+const { class: classNames } = Astro.props
+---
+
+<button
+	class={twMerge(
+		'js-menu-button group peer relative grid size-12 flex-shrink-0 items-center justify-items-center gap-2 rounded-full bg-theme-2 transition-all duration-300 [&.is-open]:bg-white',
+		classNames
+	)}
+>
+	<span
+		class="absolute h-px w-6 -translate-y-2 rounded-sm bg-white transition-all duration-300 group-[.is-close]:animate-menu-button-top-reverse group-[.is-open]:animate-menu-button-top group-[.is-open]:bg-theme-2"
+	>
+	</span>
+	<span
+		class="absolute h-px w-6 rounded-sm bg-white transition-all duration-300 group-[.is-close]:animate-menu-button-middle-reverse group-[.is-open]:animate-menu-button-middle group-[.is-open]:bg-theme-2"
+	>
+	</span>
+	<span
+		class="absolute h-px w-6 translate-y-2 rounded-sm bg-white transition-all duration-300 group-[.is-close]:animate-menu-button-bottom-reverse group-[.is-open]:animate-menu-button-bottom group-[.is-open]:bg-theme-2"
+	>
+	</span>
+	<span class="js-menu-button-text sr-only"><slot /></span>
+</button>

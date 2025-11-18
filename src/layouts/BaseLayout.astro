@@ -1,0 +1,61 @@
+---
+import Meta, { type og } from './common/Meta.astro'
+import Fonts from './common/Fonts.astro'
+import Analytics from './common/Analytics.astro'
+
+import Header from '@/layouts/header/Header.astro'
+import Footer from '@/layouts/footer/Footer.astro'
+
+import { DEFAULT_TITLE, DEFAULT_DESCRIPTION } from '@/documents/common'
+
+import "@/styles/global.scss"
+
+type Props = og & {
+	title?: string
+	description?: string
+}
+
+const { title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION }: Props = Astro.props
+
+const BASE_URL = import.meta.env.BASE_URL
+
+const metaProps = {
+	title,
+	description,
+}
+
+const headerProps = {}
+const footerProps = {}
+---
+
+<!doctype html>
+<html lang="ja" dir="ltr">
+	<head>
+		<Analytics />
+		<slot name="before-head" />
+		<Meta {...metaProps}>
+			<Fragment slot="favicon">
+				<slot name="favicon">
+					<link
+						rel="icon"
+						type="image/svg+xml"
+						href={`${BASE_URL}assets/images/base/favicon.svg`}
+						slot="favicon"
+					/>
+				</slot>
+			</Fragment>
+		</Meta>
+		<Fonts />
+		<slot name="after-head" />
+	</head>
+	<body class="">
+		<a href="#main" class="sr-only">メインコンテンツへスキップ</a>
+		<slot name="before-body" />
+		<Header {...headerProps} />
+		<main id="main">
+			<slot />
+		</main>
+		<slot name="after-body" />
+		<Footer {...footerProps} />
+	</body>
+</html>

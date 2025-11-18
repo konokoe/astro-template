@@ -1,0 +1,22 @@
+---
+import { twMerge } from 'tailwind-merge'
+
+type Props = {
+  href?: string
+  class?: string
+}
+
+const { href = '#', class: classNames = '', ...attrs } = Astro.props
+// href属性が外部リンクかファイルの場合はtarget="_blank"を追加
+const targetAttribute = href.startsWith('http') || href.includes('.') ? { target: '_blank' } : {}
+
+const props = {
+  href: href || '#',
+  ...targetAttribute,
+  ...attrs,
+}
+---
+
+<a class={twMerge('c-link', classNames)} {...props}>
+  <slot />
+</a>

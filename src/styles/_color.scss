@@ -1,0 +1,24 @@
+@mixin color() {
+    //グレースケール
+    --color-white: #ffffff;
+    --color-gray-100: theme("colors.gray.100");
+    --color-gray-200: theme("colors.gray.200");
+    --color-gray-300: theme("colors.gray.300");
+    --color-gray-400: theme("colors.gray.400");
+    --color-gray-500: theme("colors.gray.500");
+    --color-gray-600: theme("colors.gray.600");
+    --color-gray-700: theme("colors.gray.700");
+    --color-gray-800: theme("colors.gray.800");
+    --color-gray-900: theme("colors.gray.900");
+    --color-black: #000000;
+
+    --color-text: #121e2f;
+    --color-link: #003dff;
+    --color-link-visited: #0400be;
+
+    --color-error: #ec0000;
+
+    // ブランドカラー
+    --color-theme-1: #19214a;
+    --color-theme-2: #4560aa;
+}

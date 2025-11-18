@@ -1,0 +1,19 @@
+---
+import type { HTMLTag } from "astro/types";
+import { twMerge } from "tailwind-merge";
+
+type Props = {
+  as?: HTMLTag;
+  class?: string;
+};
+
+export type CardProps = Props;
+
+const { as = "div", class: className = "", ...attrs }: Props = Astro.props;
+
+const Element = as;
+---
+
+<Element class={twMerge("c-card", className)} {...attrs}>
+  <slot />
+</Element>

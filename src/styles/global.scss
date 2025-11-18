@@ -1,0 +1,115 @@
+@use './color' as *;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	// ヘッダーの高さ
+	--header-height: 4rem;
+	// モバイル時のサイドの余白
+	--sp-side: theme('spacing.4');
+
+	// PC時のサイドの余白
+	--pc-side: var(--b-l-size-base);
+
+	//メニューの最大幅
+	--menu-width: 23.4375rem;
+
+	// 1280px 16px 1920px 24px
+	--text-2xl: calc(var(--text-base) * 1.5);
+	--text-xl: calc(var(--text-base) * 1.25);
+	--text-lg: calc(var(--text-base) * 1.125);
+	--text-base: clamp(1rem, 0rem + 1.25vw, 1.5rem);
+	--text-sm: calc(var(--text-base) * 0.875);
+	--text-xs: calc(var(--text-base) * 0.75);
+
+	--text-h1: var(--text-2xl);
+	--text-h2: var(--text-xl);
+	--text-h3: var(--text-lg);
+	--text-h4: var(--text-base);
+	--text-h5: var(--text-sm);
+	--text-h6: var(--text-xs);
+
+	//768px 14px 1024px 16px
+	--text-s-2xl: calc(var(--text-s-base) * 1.5);
+	--text-s-xl: calc(var(--text-s-base) * 1.25);
+	--text-s-lg: calc(var(--text-s-base) * 1.125);
+	--text-s-base: clamp(0.875rem, 0.5rem + 0.7813vw, 1rem);
+	--text-s-sm: calc(var(--text-s-base) * 0.875);
+	--text-s-xs: calc(var(--text-s-base) * 0.75);
+
+	--text-s-h1: var(--text-s-2xl);
+	--text-s-h2: var(--text-s-xl);
+	--text-s-h3: var(--text-s-lg);
+	--text-s-h4: var(--text-s-base);
+	--text-s-h5: var(--text-s-sm);
+	--text-s-h6: var(--text-s-xs);
+
+	// 1280px 16px 1920px 24px
+	--b-size-4xl: calc(var(--b-size-base) * 2);
+	--b-size-3xl: calc(var(--b-size-base) * 1.75);
+	--b-size-2xl: calc(var(--b-size-base) * 1.5);
+	--b-size-xl: calc(var(--b-size-base) * 1.25);
+	--b-size-lg: calc(var(--b-size-base) * 1.125);
+	--b-size-base: clamp(1rem, 0rem + 1.25vw, 1.5rem);
+	--b-size-sm: calc(var(--b-size-base) * 0.875);
+	--b-size-xs: calc(var(--b-size-base) * 0.75);
+	--b-size-2xs: calc(var(--b-size-base) * 0.625);
+	--b-size-3xs: calc(var(--b-size-base) * 0.5);
+	--b-size-4xs: calc(var(--b-size-base) * 0.375);
+	--b-size-5xs: calc(var(--b-size-base) * 0.25);
+	--b-size-6xs: calc(var(--b-size-base) * 0.125);
+
+	// 1280px 48px 1920px 72px
+	--b-l-size-4xl: calc(var(--b-l-size-base) * 2);
+	--b-l-size-3xl: calc(var(--b-l-size-base) * 1.75);
+	--b-l-size-2xl: calc(var(--b-l-size-base) * 1.5);
+	--b-l-size-xl: calc(var(--b-l-size-base) * 1.25);
+	--b-l-size-lg: calc(var(--b-l-size-base) * 1.125);
+	--b-l-size-base: clamp(3rem, 0rem + 3.75vw, 4.5rem);
+
+	--b-xl-size-base: clamp(16rem, 0rem + 20vw, 24rem);
+
+	@apply text-base text-black;
+
+	@include color();
+}
+
+@layer base {
+	html {
+		// @apply scroll-pt-sp-header lg:scroll-pt-pc-header;
+		@apply scroll-smooth;
+	}
+
+	dialog {
+		max-height: 100%;
+	}
+}
+
+@layer components {
+	.c-button {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		row-gap: var(--button-gap-size, var(--button-gap-row, var(--b-size-base)));
+		column-gap: var(--button-gap-size, var(--button-gap-col, var(--b-size-base)));
+
+		border: var(--button-border-width, 1px) solid var(--button-border-color, var(--color-theme-1));
+		border-radius: var(--button-rounded, 0);
+		padding: var(--button-padding-y, var(--b-size-base)) var(--button-padding-x, var(--b-size-base));
+
+		width: var(--button-size, var(--button-width, auto));
+		height: var(--button-size, var(--button-height, auto));
+		max-width: 100%;
+
+		color: var(--button-main-color, var(--color-theme-1));
+		background-color: var(--button-sub-color, var(--color-white));
+
+		cursor: pointer;
+
+		transition-property: color, background-color;
+		transition-duration: 0.3s;
+		transition-timing-function: ease;
+	}
+}

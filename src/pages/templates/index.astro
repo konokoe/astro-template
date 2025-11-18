@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+import Heading from "@/components/base/Heading.astro";
+import Text from "@/components/base/Text.astro";
+
+const title = "404 - Page Not Found";
+const description = "Sorry, the page you are looking for does not exist.";
+const props = { title, description };
+---
+
+<BaseLayout {...props}>
+  <article class="l-section py-12 lg:py-25">
+    <Heading level="h4" class="text-lg">
+      {title}
+    </Heading>
+    <Text>{description}</Text>
+  </article>
+</BaseLayout>

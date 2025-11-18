@@ -1,0 +1,20 @@
+---
+import { Picture } from 'astro:assets'
+
+import Menu from './Menu.astro'
+
+import Heading from '@/components/base/Heading.astro'
+import Link from '@/components/base/Link.astro'
+import Logo from '@/images/common/logo.png'
+---
+
+<header class="l-header sticky top-0 z-100">
+	<div class="h-header flex items-center justify-between bg-white px-sp-side lg:px-pc-side">
+		<Link href={import.meta.env.BASE_URL} class="flex">
+			<Heading level="h1" class="inline-block">
+				<Picture src={Logo} alt="" class="" />
+			</Heading>
+		</Link>
+		<Menu />
+	</div>
+</header>

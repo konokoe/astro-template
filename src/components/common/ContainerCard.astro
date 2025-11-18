@@ -1,0 +1,15 @@
+---
+import Card, { type CardProps } from "@/components/base/Card.astro";
+import { twMerge } from "tailwind-merge";
+
+export type { CardProps };
+
+const { class: className = "", ...attrs }: CardProps = Astro.props;
+---
+
+<Card
+  class={twMerge("border rounded bg-white p-5 lg:p-10", className)}
+  {...attrs}
+>
+  <slot />
+</Card>

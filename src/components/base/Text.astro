@@ -1,0 +1,15 @@
+---
+import { twMerge } from "tailwind-merge";
+
+type Props = {
+  as?: "p" | "span";
+  class?: string;
+};
+
+const { as = "p", class: className = "", ...props }: Props = Astro.props;
+const Element = as;
+---
+
+<Element class={twMerge("c-text relative", className)} {...props}>
+  <slot />
+</Element>

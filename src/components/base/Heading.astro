@@ -1,0 +1,43 @@
+---
+import { twMerge } from "tailwind-merge";
+
+export type HeadingName = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+type Props = {
+  level: HeadingName;
+  class?: string;
+  fontSize?: "xs" | "sm" | "base" | "lg" | "xl" | "2xl";
+};
+
+const getFontSize = (fontsize: Props["fontSize"]) => {
+  switch (fontsize) {
+    case "xs":
+      return "text-h6";
+    case "sm":
+      return "text-h5";
+    case "base":
+      return "text-h4";
+    case "lg":
+      return "text-h3";
+    case "xl":
+      return "text-h2";
+    case "2xl":
+      return "text-h1";
+    default:
+      return "text-h4";
+  }
+};
+const {
+  level,
+  class: className = "",
+  fontSize = "base",
+  ...props
+}: Props = Astro.props;
+
+const Element = level;
+const fontsize = getFontSize(fontSize);
+---
+
+<Element class={twMerge("font-bold", fontsize, className)} {...props}>
+  <slot />
+</Element>

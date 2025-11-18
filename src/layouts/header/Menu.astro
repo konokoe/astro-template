@@ -1,0 +1,68 @@
+---
+import Link from '@/components/base/Link.astro'
+import MenuButton from './MenuButton.astro'
+
+const { ...props } = Astro.props
+---
+
+<MenuButton>メニューを開く</MenuButton>
+
+<dialog
+	id="js-menu"
+	class="max-w-110 invisible fixed inset-y-0 right-0 z-101 ml-auto mr-0 grid h-dvh w-full max-w-menu bg-theme-2 opacity-0 transition-visibility-opacity duration-300 peer-[.is-open]:visible peer-[.is-open]:opacity-100"
+>
+	<div class="grid h-full justify-items-end overflow-y-auto overscroll-contain px-sp-side shadow-menu lg:px-pc-side">
+		<div class="sticky top-[calc(var(--header-height)/2)] -translate-y-2/4">
+			<MenuButton>メニューを閉じる</MenuButton>
+		</div>
+		<div class="w-full py-l-base">
+			{
+				new Array(20).fill(0).map((_, index) => (
+					<Link href="#" class="block py-4 text-lg font-bold text-white">
+						メニュー {index + 1}
+					</Link>
+				))
+			}
+		</div>
+	</div>
+</dialog>
+
+<script>
+	window.addEventListener('load', () => {
+		const menuButtons = document.querySelectorAll('.js-menu-button')
+		const menu = document.querySelector('#js-menu') as HTMLDialogElement
+
+		if (!menuButtons.length || !menu) return
+
+		menuButtons.forEach((menuButton) => {
+			menuButton.addEventListener('click', () => {
+				if (menu.open) {
+					menuButtons.forEach((menuButton) => {
+						menuButton.classList.add('is-close')
+						menuButton.classList.remove('is-open')
+					})
+
+					menu.close()
+				} else {
+					menuButtons.forEach((menuButton) => {
+						menuButton.classList.add('is-open')
+						menuButton.classList.remove('is-close')
+					})
+
+					menu.showModal()
+				}
+			})
+		})
+
+		menu.addEventListener('click', (event) => {
+			if (event.target === menu) {
+				menuButtons.forEach((menuButton) => {
+					menuButton.classList.add('is-close')
+					menuButton.classList.remove('is-open')
+				})
+
+				menu.close()
+			}
+		})
+	})
+</script>
